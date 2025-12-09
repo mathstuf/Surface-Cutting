@@ -26,7 +26,6 @@
 #include <iostream>
 
 using std::vector;
-using std::cout;
 
 vtkStandardNewMacro(vtkMyDGGP);
 
@@ -95,14 +94,14 @@ int vtkMyDGGP::RequestData(vtkInformation* vtkNotUsed(request),
     }
 
     if (origIds == NULL) {
-        cerr << "ERROR: Not enough points selected." << endl;
+        std::cerr << "ERROR: Not enough points selected." << std::endl;
         vtkErrorMacro(<< "ERROR: Not enough points selected.");
         return 0;
     }
 
   for (vtkIdType i = 0; i < origIds->GetNumberOfTuples(); i++) {
       this->UserPoints->InsertNextId(origIds->GetValue(i));
-      cout << origIds->GetValue(i) << endl;
+      std::cout << origIds->GetValue(i) << std::endl;
   }
   //appender to collect all geodesic paths
   vtkSmartPointer<vtkAppendPolyData> appender =
@@ -167,6 +166,6 @@ int vtkMyDGGP::RequestData(vtkInformation* vtkNotUsed(request),
 void vtkMyDGGP::PrintSelf(ostream& os, vtkIndent indent) {
   this->Superclass::PrintSelf(os, indent);
 
-  os << indent << "User Selected Points: " << this->UserPoints << endl;
-  os << indent << "IdList: " << this->IdList << endl;
+  os << indent << "User Selected Points: " << this->UserPoints << std::endl;
+  os << indent << "IdList: " << this->IdList << std::endl;
 }

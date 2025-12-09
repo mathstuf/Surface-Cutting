@@ -151,7 +151,7 @@ void vtkCurvatures1::genNeighborhoods(vtkDataSet *inData, int ndepth) {
         // extract vertices that comprise current cell
         pd->GetCellPoints(i, npts, pts);
         if (npts != 3) {
-            cerr << "number of points that comprise cell is not 3" << endl;
+            std::cerr << "number of points that comprise cell is not 3" << std::endl;
         }
         a = pts[0];
         b = pts[1];
@@ -237,7 +237,7 @@ void vtkCurvatures1::GetPrincipalCurvature(vtkPolyData *mesh, int ndepth, int dx
     if (!this->hasUnitNormals()) {
         this->genUnitNormals(mesh);
         if (!this->hasUnitNormals()) {
-            cerr << "ERROR: cannot generate neighborhoods" << endl;
+            std::cerr << "ERROR: cannot generate neighborhoods" << std::endl;
             return;
         }
     }
@@ -391,7 +391,7 @@ void vtkCurvatures1::GetPrincipalCurvature(vtkPolyData *mesh, int ndepth, int dx
 
         } else {
             this->prinCurvature.push_back(make_pair(0.0, 0.0));
-            cerr << "ERROR: systrs failed in GetPrincipalCurvature()" << endl;
+            std::cerr << "ERROR: systrs failed in GetPrincipalCurvature()" << std::endl;
         }
     }
 }

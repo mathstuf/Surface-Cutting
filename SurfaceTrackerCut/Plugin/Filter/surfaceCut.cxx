@@ -18,7 +18,6 @@
 #include <iostream>
 
 using std::vector;
-using std::cout;
 
 vtkStandardNewMacro(surfaceCut);
 
@@ -97,7 +96,7 @@ int surfaceCut::RequestData(vtkInformation* vtkNotUsed(request),
         sel->GetPointData()->GetArray("vtkOriginalPointIds"));
 
     if (selIds == NULL) {
-        cerr << "ERROR: Need to select at least one inside point." << endl;
+        std::cerr << "ERROR: Need to select at least one inside point." << std::endl;
         vtkErrorMacro(<< "ERROR: Need to select at least one inside point.");
         return 0;
     }
@@ -108,7 +107,7 @@ int surfaceCut::RequestData(vtkInformation* vtkNotUsed(request),
         line->GetPointData()->GetArray("vtkOriginalPointIds"));
 
     if (origIds == NULL) {
-        cerr << "ERROR: Loop does not contain any points." << endl;
+        std::cerr << "ERROR: Loop does not contain any points." << std::endl;
         vtkErrorMacro(<< "ERROR: Loop does not contain any points.");
         return 0;
     }
@@ -275,5 +274,5 @@ void surfaceCut::BuildAdjacency(vtkDataSet *inData)
 void surfaceCut::PrintSelf(ostream& os, vtkIndent indent) {
     this->Superclass::PrintSelf(os, indent);
 
-    os << indent << "User Selected Points: " << this->UserPoints << endl;
+    os << indent << "User Selected Points: " << this->UserPoints << std::endl;
 }
